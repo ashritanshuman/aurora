@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libglib2.0-bin gjs zip python3
+
+      - name: Validate metadata.json
+        run: |
+          python3 - <<'PY'
+          import json
+          with open("metadata.json", "r", encoding="utf-8") as f:
+              meta = json.load(f)
+          for key in ("uuid", "name", "description", "shell-version", "settings-schema"):
+              assert key in meta and meta[key], f"Missing {key}"
+          print("OK:", meta["uuid"], meta.get("version-name"))
+          PY
+
+      - name: Compile GSettings schema (--strict)
+        run: glib-compile-schemas --strict schemas/
+
+      - name: Check JS ES module syntax
+        run: |
+          for f in extension.js prefs.js $(find src -name '*.js' | sort); do
+            echo "Checking $f"
+            node --input-type=module --check < "$f"
+          done
+
+      - name: Run standalone GJS unit tests
+        run: gjs -m scripts/test-unit.js
+
+      - name: Build release bundle
+        run: ./scripts/package.sh
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aurora-shell-extension
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt

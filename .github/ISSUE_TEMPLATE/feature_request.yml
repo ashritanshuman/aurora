@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose an enhancement or idea for a future AURORA release
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the feature or improvement you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Motivation / use case
+      description: Why is this useful, and how does it fit AURORA's lightweight design?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional notes on other approaches or workarounds.

@@ -1,0 +1,68 @@
+name: Bug report
+description: Report a bug or crash in AURORA
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Enable AURORA
+        2. Set dock-position to ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AURORA version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: gnome-shell
+    attributes:
+      label: GNOME Shell version
+      placeholder: "e.g. 50.1"
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: OS / Distribution
+      placeholder: "e.g. Ubuntu 26.04.1 LTS"
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: Session type
+      options:
+        - Wayland
+        - X11
+    validations:
+      required: true
+  - type: input
+    id: scaling
+    attributes:
+      label: Monitor resolution & scaling
+      placeholder: "e.g. 1920x1080 @ 100%"
+  - type: input
+    id: other-docks
+    attributes:
+      label: Other dock extensions enabled?
+      placeholder: "e.g. ubuntu-dock@ubuntu.com (disabled)"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Output from `journalctl /usr/bin/gnome-shell -b --no-pager | grep -iE "aurora|js error|critical" | tail -n 40`
+      render: shell

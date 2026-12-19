@@ -1,0 +1,13 @@
+{
+  "uuid": "aurora@aurora.dev",
+  "name": "AURORA",
+  "description": "A lightweight, macOS Sequoia-inspired floating application dock for GNOME Shell.",
+  "shell-version": [
+    "49",
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.aurora",
+  "version": 1,
+  "version-name": "0.1.0",
+  "url": "https://github.com/ashritanshuman/aurora"
+}

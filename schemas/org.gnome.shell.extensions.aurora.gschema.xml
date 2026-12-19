@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="aurora">
+  <enum id="org.gnome.shell.extensions.aurora.DockPosition">
+    <value nick="bottom" value="0"/>
+    <value nick="left" value="1"/>
+    <value nick="right" value="2"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.aurora.AutoHideMode">
+    <value nick="never" value="0"/>
+    <value nick="intelligent" value="1"/>
+    <value nick="always" value="2"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.aurora"
+          path="/org/gnome/shell/extensions/aurora/">
+
+    <key name="dock-position"
+         enum="org.gnome.shell.extensions.aurora.DockPosition">
+      <default>'bottom'</default>
+      <summary>Dock position</summary>
+      <description>Screen edge where the floating dock is anchored.</description>
+    </key>
+
+    <key name="dock-icon-size" type="i">
+      <range min="24" max="96"/>
+      <default>48</default>
+      <summary>Icon size</summary>
+      <description>Base logical size of dock application icons in pixels.</description>
+    </key>
+
+    <key name="dock-spacing" type="i">
+      <range min="0" max="24"/>
+      <default>6</default>
+      <summary>Icon spacing</summary>
+      <description>Horizontal or vertical gap between adjacent dock icons in pixels.</description>
+    </key>
+
+    <key name="dock-margin" type="i">
+      <range min="0" max="32"/>
+      <default>10</default>
+      <summary>Edge margin</summary>
+      <description>Floating distance between the dock panel and the screen edge in pixels.</description>
+    </key>
+
+    <key name="dock-magnification-enabled" type="b">
+      <default>true</default>
+      <summary>Enable hover magnification</summary>
+      <description>Smoothly magnify dock icons under the pointer.</description>
+    </key>
+
+    <key name="dock-magnification-strength" type="d">
+      <range min="1.0" max="2.0"/>
+      <default>1.45</default>
+      <summary>Magnification strength</summary>
+      <description>Maximum scale multiplier applied to the icon directly under the pointer.</description>
+    </key>
+
+    <key name="dock-auto-hide"
+         enum="org.gnome.shell.extensions.aurora.AutoHideMode">
+      <default>'never'</default>
+      <summary>Auto-hide mode</summary>
+      <description>Controls when the dock hides: never, intelligent (when overlapped by a window), or always.</description>
+    </key>
+
+    <key name="dock-running-indicators" type="b">
+      <default>true</default>
+      <summary>Show running indicators</summary>
+      <description>Display a subtle dot indicator for running applications.</description>
+    </key>
+
+    <key name="dock-show-applications" type="b">
+      <default>true</default>
+      <summary>Show Applications launcher</summary>
+      <description>Display the Show Applications button in the dock utilities area.</description>
+    </key>
+
+    <key name="dock-show-trash" type="b">
+      <default>true</default>
+      <summary>Show Trash shortcut</summary>
+      <description>Display the Trash shortcut when a supported GVFS trash handler is available.</description>
+    </key>
+
+    <key name="dock-opacity" type="d">
+      <range min="0.2" max="1.0"/>
+      <default>0.72</default>
+      <summary>Dock background opacity</summary>
+      <description>Opacity of the dock panel surface.</description>
+    </key>
+
+    <key name="dock-corner-radius" type="i">
+      <range min="0" max="32"/>
+      <default>18</default>
+      <summary>Dock corner radius</summary>
+      <description>Border radius of the floating dock container in pixels.</description>
+    </key>
+
+    <key name="dock-shadow-enabled" type="b">
+      <default>true</default>
+      <summary>Enable dock shadow</summary>
+      <description>Render a soft drop shadow behind the floating dock.</description>
+    </key>
+  </schema>
+</schemalist>

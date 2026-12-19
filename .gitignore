@@ -1,0 +1,42 @@
+# Linux temporary files
+*~
+*.swp
+*.swo
+.DS_Store
+
+# Node development tools, if used for tooling
+node_modules/
+npm-debug.log*
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated GNOME schema binary
+schemas/gschemas.compiled
+
+# Generated extension packages
+*.zip
+
+# Build output
+dist/
+build/
+coverage/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editor and IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Temporary test output
+.tmp/
+.cache/

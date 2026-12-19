@@ -1,0 +1,89 @@
+/* AURORA 0.1 — Floating Dock Stylesheet
+ * Inspired by macOS Sequoia: dark translucent surface, subtle hairline border,
+ * soft neutral shadow, no neon or excessive gradients.
+ */
+
+.aurora-dock-container {
+    background-color: transparent;
+}
+
+.aurora-dock-panel {
+    background-color: rgba(28, 28, 30, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+}
+
+.aurora-dock-item {
+    background-color: transparent;
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+.aurora-dock-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.aurora-dock-item:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+}
+
+.aurora-dock-item:active {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.aurora-dock-icon {
+    background-color: transparent;
+}
+
+.aurora-running-dot {
+    width: 4px;
+    height: 4px;
+    min-width: 4px;
+    min-height: 4px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.72);
+}
+
+.aurora-running-dot.focused {
+    background-color: rgba(255, 255, 255, 1.0);
+}
+
+.aurora-running-dot.bottom.focused,
+.aurora-running-dot.top.focused {
+    width: 10px;
+    height: 4px;
+    min-width: 10px;
+    min-height: 4px;
+}
+
+.aurora-running-dot.left.focused,
+.aurora-running-dot.right.focused {
+    width: 4px;
+    height: 10px;
+    min-width: 4px;
+    min-height: 10px;
+}
+
+.aurora-dock-separator {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 1px;
+}
+
+.aurora-dock-tooltip {
+    background-color: rgba(30, 30, 34, 0.90);
+    color: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+.aurora-edge-trigger {
+    background-color: transparent;
+}
